@@ -1,11 +1,37 @@
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
+if ('scrollRestoration' in history) {
+  history.scrollRestoration = 'manual';
+}
+
+window.onbeforeunload = () => {
+  window.scrollTo(0, 0);
+};
+
 const smoother = ScrollSmoother.create({
     wrapper: "#smooth-wrapper",
     content: "#smooth-content",
     smooth: 2.5,
     smoothTouch: 0.1,
     effects: true,
+});
+
+window.addEventListener('load', () => {
+  window.scrollTo(0, 0);
+  smoother.scrollTo(0, false);
+  ScrollTrigger.refresh();
+  setTimeout(() => {
+    window.scrollTo(0, 0);
+    smoother.scrollTo(0, false);
+  }, 100);
+});
+
+ScrollTrigger.create({
+  start: 0,
+  end: "max",
+  onUpdate: (self) => {
+    gsap.set(".progress-fill", { scaleX: self.progress });
+  }
 });
 
 const tl = gsap.timeline();
@@ -52,8 +78,8 @@ const tl2 = gsap.timeline({
     }
 });
 
-tl2.to(".page2 .bottom", {
-    y: 760,
+tl2.to(".page2 .bottom", { 
+ yPercent: 120 
 });
 
 // page3 animation
