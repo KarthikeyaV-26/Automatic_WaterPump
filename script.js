@@ -15,14 +15,17 @@ tl.to(".loading", {
     duration: 0.7,
     delay: 0.3,
 })
-    .to(".capsuleLogo", {
+    .to(".automaticWaterPumpLogo", {
         scale: 2,
         duration: 0.5,
         opacity: 0,
     }, 'a')
-    .to(".capsul", {
+    .to(".automaticWaterPump", {
         clipPath: "inset(0% 0% 0% 0%)",
     }, 'a')
+    .set(".automaticWaterPumpBox", {
+        pointerEvents: "none",
+    });
 
 const tl1 = gsap.timeline({
     scrollTrigger: {
@@ -32,14 +35,13 @@ const tl1 = gsap.timeline({
         // markers: true,
         scrub: true,
     }
-})
+});
 
 tl1.to("#bgImage", {
     transform: "scale(1.05)",
-})
+});
 
 // page2 animation
-
 const tl2 = gsap.timeline({
     scrollTrigger: {
         trigger: ".page2",
@@ -48,14 +50,13 @@ const tl2 = gsap.timeline({
         // markers: true,
         scrub: 1,
     }
-})
+});
 
 tl2.to(".page2 .bottom", {
     y: 760,
-})
+});
 
 // page3 animation
-
 const tl3 = gsap.timeline({
     scrollTrigger: {
         trigger: ".page3",
@@ -64,12 +65,12 @@ const tl3 = gsap.timeline({
         // markers: true,
         scrub: 1,
     }
-})
+});
 
 tl3.to(".hide", {
     top: "-100%",
     stagger: 0.1
-})
+});
 
 // page4 animation
 const tl4 = gsap.timeline({
@@ -80,13 +81,8 @@ const tl4 = gsap.timeline({
         // markers: true,
         scrub: 1,
         pin: true,
-
-        // this two is used to define the ending animation after the scrolltrigger is ended.
-        // onLeave:
-        // onEnterBack:
     }
-})
-
+});
 
 tl4.to(".box h3", {
     opacity: 0,
@@ -103,9 +99,9 @@ tl4.to(".box h3", {
     .from(".background .topText h4, .background .topText h3, .background .bottomText h3", {
         opacity: 0,
         x: 50,
-    })
-tl4.to({}, { duration: 0.4 }, "+=0")
+    });
 
+tl4.to({}, { duration: 0.4 }, "+=0")
     .to("#second", {
         transform: "translate(-50%, -56%)",
     }, 'b')
@@ -117,12 +113,12 @@ tl4.to({}, { duration: 0.4 }, "+=0")
         opacity: 0,
         y: -50
     }, 'b')
-    .from(" #second .topText h4, #second .topText h3, #second .bottomText h3", {
+    .from("#second .topText h4, #second .topText h3, #second .bottomText h3", {
         opacity: 0,
         x: 50,
-    })
-tl4.to({}, { duration: 0.4 }, "+=0")
+    });
 
+tl4.to({}, { duration: 0.4 }, "+=0")
     .to("#third", {
         transform: "translate(-50%, -56%)",
     }, 'c')
@@ -136,5 +132,6 @@ tl4.to({}, { duration: 0.4 }, "+=0")
     .from("#third .topText h4, #third .topText h3, #third .bottomText h3", {
         opacity: 0,
         x: 50,
-    })
-tl4.to({}, { duration: 0.4 }, "+=0")
+    });
+
+tl4.to({}, { duration: 0.4 }, "+=0");
