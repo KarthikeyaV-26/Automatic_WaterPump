@@ -35,7 +35,7 @@ body {
 
 .automaticWaterPumpLogo {
     position: relative;
-    width: 42rem;
+    width: min(42rem, 92vw);
     height: 15rem;
     border-radius: 100px;
     background: #2b2724;
@@ -106,10 +106,12 @@ body {
     left: 1rem;
     bottom: 2rem;
     align-items: end;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .top h1 {
-    font-size: 12.5rem;
+    font-size: clamp(3rem, 15vw, 12.5rem);
     font-weight: 500;
     line-height: 10rem;
 }
@@ -138,7 +140,8 @@ body {
 
 .bottom h3 {
     font-size: 2.5rem;
-    width: 20%;
+    width: auto;
+    max-width: 22rem;
     font-weight: 400;
     line-height: 2.5rem;
 }
@@ -160,9 +163,9 @@ body {
     margin-top: 5.5rem;
     width: 90%;
     color: white;
-    font-size: 6rem;
+    font-size: clamp(1.5rem, 6vw, 3rem);
     font-weight: 400;
-    line-height: 6rem;
+    line-height: 1.25;
 }
 
 .page2 .bottom {
@@ -187,6 +190,7 @@ body {
 }
 
 .page3 .top {
+    flex-wrap: wrap;
     display: flex;
     align-items: center;
 }
@@ -228,7 +232,7 @@ body {
 
 .hideBox h2 {
     position: relative;
-    font-size: 11rem;
+    font-size: clamp(2.8rem, 13vw, 11rem);
     font-weight: 400;
     line-height: 12rem;
 }
@@ -325,7 +329,7 @@ h3 {
 }
 
 .topText h4 {
-    font-size: 5rem;
+    font-size: clamp(1.8rem, 6vw, 5rem);
     font-weight: 400;
 }
 
@@ -355,4 +359,33 @@ h3 {
     height: 100%;
     object-fit: cover;
     transform: scale(1.3);
+}
+/* hide normal scrollbar */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+body {
+  -ms-overflow-style: none;
+}
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(244, 239, 231, 0.15);
+  z-index: 999;
+}
+.progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #b1a696, #f4efe7, #8ecf6e);
+  transform-origin: left;
+  transform: scaleX(0);
+  box-shadow: 0 0 12px rgba(244, 239, 231, 0.8);
+  border-radius: 0 4px 4px 0;
 }
