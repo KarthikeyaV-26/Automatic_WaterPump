@@ -1,10 +1,10 @@
-# AquaSense
+# SylvaOS
 
-AquaSense is an automated plant-watering system that monitors soil moisture and waters plants when needed. Using a BBC micro:bit, a moisture sensor, and a water pump, AquaSense helps maintain healthy soil moisture while reducing unnecessary water usage.
+SylvaOS is an automated plant-watering system that monitors soil moisture and waters plants when needed. Using a BBC micro:bit, a moisture sensor, and a water pump, AquaSense helps maintain healthy soil moisture while reducing unnecessary water usage.
 
-Designed for hobbyist gardeners and plant enthusiasts, AquaSense makes gardening easier and more accessible. AquaSense helps hobbyists spend less time worrying about watering and more time enjoying their plants.
+Designed for hobbyist gardeners and plant enthusiasts, AquaSense makes gardening easier and more accessible, helping hobbyists spend less time worrying about watering and more time enjoying their plants.
 
-Developed for **HackPeel**.
+Developed for **HackPeel 2026**.
 
 ## Features
 
